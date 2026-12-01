@@ -49,7 +49,7 @@ curl -s -o suitability.tif http://127.0.0.1:8071/map
 docker compose down
 ```
 
-`GET /map` returns the suitability GeoTIFF (`image/tiff`). `GET /cells` runs the 1-degree count in Postgres. `POST /suitability` returns 404 outside the modeled box or on a cell with no climate, and 422 when latitude or longitude is off the globe.
+`GET /map` returns the suitability GeoTIFF (`image/tiff`). `GET /cells` runs the 1-degree count in Postgres. `POST /suitability` returns 404 outside the modeled box or on a cell with no climate, and 422 when latitude or longitude is off the globe or the wrong type. A 404 for a point outside the box names that box and suggests a point inside it. A 422 names the field, the expected range, and a suggestion. Swagger at `/docs` includes a fixture point (latitude `-14`, longitude `-68`) and an invalid example.
 
 ## Train on the fixture, without the network
 
